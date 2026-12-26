@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pesan dimsum mentai favoritmu dengan mudah di Dimsum Mentai.">
+  <title>Dimsum Mentai | Pesan Online</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#beranda"><span class="brand-mark">🥟</span><span>dimsum<span class="brand-accent">mentai</span><small>fresh • creamy • happy</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+    <nav id="mainNav">
+      <a href="#beranda">Beranda</a><a href="#menu">Menu</a><a href="#tentang">Tentang</a>
+      <button class="nav-cart" id="cartNav">🛒 Keranjang <span id="cartCount">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-copy">
+        <span class="eyebrow">CAMILAN FAVORITMU ADA DI SINI</span>
+        <h1>Lezatnya mentai,<br><em>bikin hari lebih happy!</em></h1>
+        <p>Dimsum hangat dengan saus mentai creamy yang nikmat. Pilih menu favoritmu dan pesan dengan mudah.</p>
+        <a class="button button-primary" href="#menu">Lihat Menu <span>→</span></a>
+        <div class="hero-note"><span>♡</span> Dibuat segar saat kamu pesan</div>
+      </div>
+      <div class="hero-art" aria-label="Ilustrasi dimsum mentai">
+        <div class="sun-shape"></div><div class="food-bowl"><span>🥟</span><span>🥟</span><span>🥟</span><b>mentai</b></div>
+        <div class="floating-tag tag-one">Creamy & yummy ✨</div><div class="floating-tag tag-two">Made with love ♡</div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="section-heading"><div><span class="eyebrow">OUR MENU</span><h2>Pilih yang kamu suka</h2></div><p>Temukan teman ngemil paling pas untuk hari ini.</p></div>
+      <div class="filter-row">
+        <input id="searchInput" type="search" placeholder="Cari menu dimsum..." aria-label="Cari menu">
+        <select id="categoryFilter" aria-label="Filter kategori"><option value="Semua">Semua menu</option><option value="Dimsum">Dimsum</option><option value="Paket">Paket hemat</option></select>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="promo-banner" id="tentang">
+      <div><span class="eyebrow">A LITTLE NOTE</span><h2>Rasa enak, suasana menyenangkan.</h2><p>Kami ingin menghadirkan camilan sederhana yang bisa bikin waktu istirahatmu lebih spesial.</p></div>
+      <div class="promo-emoji">🧡🥟</div>
+    </section>
+
+    <section class="section order-section" id="pesanan">
+      <div class="section-heading"><div><span class="eyebrow">YOUR ORDER</span><h2>Riwayat pesanan</h2></div><p>Pesanan yang dibuat dari perangkat ini.</p></div>
+      <div id="orderHistory" class="order-history"><p class="empty-state">Belum ada pesanan. Yuk, pilih menu favoritmu!</p></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#beranda">🥟 dimsum<span class="brand-accent">mentai</span></a><p>© <span id="year"></span> Dimsum Mentai. Dibuat dengan ♡</p></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang belanja">
+    <div class="drawer-header"><div><span class="eyebrow">YOUR CART</span><h2>Keranjang</h2></div><button class="icon-button" id="closeCart" aria-label="Tutup">✕</button></div>
+    <div id="cartItems" class="cart-items"><p class="empty-state">Keranjangmu masih kosong.</p></div>
+    <div class="cart-bottom"><div class="total-line"><span>Total</span><strong id="cartTotal">Rp0</strong></div><button class="button button-primary full-width" id="checkoutButton">Lanjut checkout</button></div>
+  </aside>
+
+  <dialog id="checkoutDialog" class="checkout-dialog">
+    <form id="checkoutForm">
+      <div class="drawer-header"><div><span class="eyebrow">ALMOST THERE</span><h2>Data pemesanan</h2></div><button type="button" class="icon-button" id="closeCheckout" aria-label="Tutup">✕</button></div>
+      <label>Nama lengkap<input name="customer" required maxlength="60" placeholder="Nama kamu"></label>
+      <label>Nomor WhatsApp<input name="phone" required type="tel" pattern="[0-9+ -]{8,18}" placeholder="08xxxxxxxxxx"></label>
+      <label>Alamat pengantaran<textarea name="address" required rows="3" placeholder="Alamat lengkap"></textarea></label>
+      <label>Catatan (opsional)<textarea name="note" rows="2" placeholder="Contoh: saus dipisah"></textarea></label>
+      <div class="total-line checkout-total"><span>Total pembayaran</span><strong id="checkoutTotal">Rp0</strong></div>
+      <p class="small-note">Ini adalah demo pemesanan. Pembayaran dan pengiriman belum terhubung ke layanan nyata.</p>
+      <button class="button button-primary full-width" type="submit">Buat pesanan</button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
